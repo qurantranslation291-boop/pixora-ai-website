@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixora AI – Free AI Image Generator | Imagine It. Generate It.</title>
+<meta name="description" content="Pixora AI is a free AI image generator. Turn text prompts or your own photos into new images and download them instantly.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:title" content="Pixora AI – Imagine It. Generate It.">
+<meta property="og:description" content="Create images from text prompts with a free daily allowance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta name="theme-color" content="#0d0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Cpath d='M11 8h6a5 5 0 010 10h-3v6h-3z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="#home"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2h5a3.5 3.5 0 010 7H6.5v5H4z" fill="#fff"/></svg></span>Pixora AI</a>
+<ul><li><a href="/">Home</a></li><li><a href="#generator">AI Generator</a></li><li><a href="#features">Features</a></li><li><a href="#free">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+<a class="btn" href="#generator">Start Creating Free</a></nav></div></header>
+
+<main>
+<section id="home" class="wrap" style="padding-bottom:0">
+<h1>Turn Your Imagination Into Reality.</h1>
+<p class="lead">Create stunning AI images from simple text prompts. Imagine It. Generate It.</p>
+</section>
+
+<section id="generator" class="wrap">
+<h2>AI Image Generator</h2>
+<div class="box">
+<form id="f">
+<div class="modes" role="radiogroup" aria-label="Mode">
+<label><input type="radio" name="mode" value="text" checked> <span>Text to Image</span></label>
+<label><input type="radio" name="mode" value="image"> <span>Image to Image</span></label>
+<label><input type="radio" name="mode" value="edit" id="editMode"> <span>AI Photo Editing</span></label>
+</div>
+<label for="prompt">Describe your image</label>
+<textarea id="prompt" maxlength="1000" placeholder="A lighthouse on a cliff at sunset, oil painting"></textarea>
+<div id="imgBox" hidden style="margin-top:14px">
+<label for="file">Upload a JPG, PNG or WebP (max 4 MB)</label>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="prev" alt="Preview of your uploaded image" hidden style="max-width:160px;margin-top:10px;border-radius:10px">
+<label for="strength" style="display:block;margin-top:10px">How much to change it</label>
+<select id="strength"><option value="0.4">Slightly</option><option value="0.6" selected>Moderately</option><option value="0.85">A lot</option></select>
+</div>
+<div id="editBox" hidden style="margin-top:14px">
+<label for="efile">Upload a JPG, PNG or WebP to edit</label>
+<input id="efile" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="mute">Paint over the area you want to change, then describe the change in your prompt.</p>
+<canvas id="cv" hidden aria-label="Image to edit. Paint the area to change." style="max-width:100%;height:auto;touch-action:none;border-radius:10px"></canvas>
+<div class="row"><label for="brush">Brush size</label><input id="brush" type="range" min="6" max="40" value="18"><button type="button" class="btn alt" id="clr">Clear paint</button></div>
+</div>
+<div class="row"><div style="flex:1 1 200px"><label for="style">Style</label><select id="style"><option value="none">None</option><option value="photo">Photorealistic</option><option value="anime">Anime</option><option value="oil">Oil painting</option><option value="water">Watercolor</option><option value="render">3D render</option><option value="pixel">Pixel art</option><option value="cinema">Cinematic</option></select></div>
+<div id="ratioBox" style="flex:1 1 200px"><label for="ratio">Aspect ratio</label><select id="ratio"><option>1:1</option><option>16:9</option><option>9:16</option><option>4:3</option><option>3:4</option></select><p class="mute">Non-square sizes use SDXL Lightning.</p></div></div>
+<div class="row"><button class="btn" id="go" type="submit">Generate Image</button>
+<button class="btn alt" id="regen" type="button" hidden>Regenerate</button>
+<button class="btn alt" id="reset" type="button">Reset</button></div>
+<p class="mute" id="left" aria-live="polite">Checking your free allowance…</p>
+</form>
+<div id="err" role="alert"></div><div id="ok" role="status"></div>
+<div id="out" aria-live="polite"><span class="mute">Your image will appear here.</span></div>
+<div class="row"><a class="btn" id="dl" download="pixora-ai-image.png" hidden>Download Image</a></div>
+</div>
+<div class="ad" id="ad1" aria-label="Advertisement">Ad space (enable after AdSense approval)</div>
+</section>
+
+<section id="features" class="wrap">
+<h2>Features</h2>
+<div class="grid">
+<div class="box"><h3>Text to Image</h3><p class="mute">Describe a scene in plain language and get a new image.</p></div>
+<div class="box"><h3>Image to Image</h3><p class="mute">Upload a photo and reshape it with a new prompt.</p></div>
+<div class="box"><h3>Instant download</h3><p class="mute">Save your image at full generated quality.</p></div>
+<div class="box"><h3>Daily free images</h3><p class="mute">A fixed free allowance every day, tracked on the server.</p></div>
+</div>
+</section>
+
+<section id="how" class="wrap"><h2>How it works</h2>
+<ol class="lead"><li>Write a prompt, or upload an image.</li><li>Select Generate Image and wait a few seconds.</li><li>Download the result or regenerate.</li></ol></section>
+
+<section id="free" class="wrap"><h2>Free usage</h2>
+<p class="lead">Each visitor gets a limited number of free images per day. The allowance resets at 00:00 UTC. Downloads are always free.</p></section>
+
+<section id="faq" class="wrap"><h2>FAQ</h2>
+<details><summary>Do you store my uploaded images?</summary><p class="mute">No. Uploads are processed for the request and are not saved by Pixora AI.</p></details>
+<details><summary>Why did my generation fail?</summary><p class="mute">The AI model can be busy or reject a prompt. Your allowance is only used when an image is created.</p></details>
+<details><summary>Can I use the images commercially?</summary><p class="mute">Check the terms of the AI model provider and your local rules. [Edit this answer for your policy.]</p></details>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookie Policy</a><p>© Pixora AI. Imagine It. Generate It.</p></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let busy=false,ext="png";
+const mode=()=>document.querySelector('input[name=mode]:checked').value;
+const setLeft=r=>{$("left").textContent=`${r} free image${r===1?"":"s"} left today (resets 00:00 UTC)`};
+async function status(){
+  try{const s=await (await fetch("/api/status")).json();setLeft(s.remaining);$("editMode").disabled=!s.features.edit}
+  catch{$("left").textContent="Could not load your allowance."}
+}
+const showMode=()=>{$("imgBox").hidden=mode()!=="image";$("editBox").hidden=mode()!=="edit";$("ratioBox").hidden=mode()!=="text"};
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=showMode);
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;$("prev").src=URL.createObjectURL(f);$("prev").hidden=false};
+async function run(){
+  if(busy)return;
+  const prompt=$("prompt").value.trim(),m=mode(),file=$("file").files[0];
+  $("err").textContent="";
+  if(prompt.length<3){$("err").textContent="Enter a prompt of at least 3 characters.";return}
+  if(m==="image"&&!file){$("err").textContent="Upload an image first.";return}
+  if(m==="edit"&&(!base.width||!hasMask())){$("err").textContent="Upload an image and paint the area to change.";return}
+  busy=true;$("ok").textContent="";$("go").disabled=$("regen").disabled=true;$("dl").hidden=true;
+  $("out").innerHTML='<div><div class="spin"></div><p class="mute">Generating…</p></div>';
+  const fd=new FormData();fd.append("prompt",prompt);fd.append("mode",m);
+  fd.append("style",$("style").value);fd.append("ratio",$("ratio").value);
+  if(m==="image"){fd.append("image",file);fd.append("strength",$("strength").value)}
+  if(m==="edit"){fd.append("image",await blob(base),"image.png");fd.append("mask",await blob(mask),"mask.png")}
+  try{
+    const r=await fetch("/api/generate",{method:"POST",body:fd});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error||"Something went wrong.");
+    const img=new Image();img.alt="AI generated image: "+prompt.slice(0,100);img.src=d.image;
+    $("out").replaceChildren(img);
+    ext=d.image.startsWith("data:image/jpeg")?"jpg":d.image.startsWith("data:image/webp")?"webp":"png";
+    $("dl").href=d.image;$("dl").download="pixora-ai-image."+ext;$("dl").hidden=false;$("regen").hidden=false;
+    setLeft(d.remaining);$("ok").textContent="Image ready. "+d.remaining+" free left today.";
+  }catch(e){
+    $("out").innerHTML='<span class="mute">No image was created.</span>';
+    $("err").textContent=e.message;status();
+  }finally{busy=false;$("go").disabled=$("regen").disabled=false}
+}
+$("f").onsubmit=e=>{e.preventDefault();run()};
+$("regen").onclick=run;
+$("reset").onclick=()=>{$("f").reset();showMode();$("cv").hidden=true;$("ok").textContent="";$("prev").hidden=true;$("err").textContent="";$("dl").hidden=true;$("regen").hidden=true;$("out").innerHTML='<span class="mute">Your image will appear here.</span>'};
+const base=document.createElement("canvas"),mask=document.createElement("canvas"),cv=$("cv"),cx=cv.getContext("2d");let drawing=false;
+const blob=c=>new Promise(r=>c.toBlob(r,"image/png"));
+const hasMask=()=>{const d=mask.getContext("2d").getImageData(0,0,mask.width,mask.height).data;for(let i=0;i<d.length;i+=4)if(d[i]>128)return true;return false};
+function clearPaint(){if(!base.width)return;cx.drawImage(base,0,0);const m=mask.getContext("2d");m.fillStyle="#000";m.fillRect(0,0,mask.width,mask.height)}
+$("clr").onclick=clearPaint;
+$("efile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){$("err").textContent="Use a JPG, PNG or WebP image.";return}
+  const im=new Image();
+  im.onload=()=>{const k=Math.min(1,512/Math.max(im.width,im.height)),w=Math.max(64,Math.round(im.width*k/8)*8),h=Math.max(64,Math.round(im.height*k/8)*8);
+    [base,mask,cv].forEach(c=>{c.width=w;c.height=h});base.getContext("2d").drawImage(im,0,0,w,h);clearPaint();cv.hidden=false;$("err").textContent="";URL.revokeObjectURL(im.src)};
+  im.onerror=()=>{$("err").textContent="That image could not be read."};
+  im.src=URL.createObjectURL(f)};
+const dot=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height,s=+$("brush").value;
+  [[mask.getContext("2d"),"#fff"],[cx,"rgba(255,60,60,.5)"]].forEach(([c,col])=>{c.fillStyle=col;c.beginPath();c.arc(x,y,s,0,7);c.fill()})};
+cv.onpointerdown=e=>{drawing=true;cv.setPointerCapture(e.pointerId);dot(e)};
+cv.onpointermove=e=>{if(drawing)dot(e)};cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
+showMode();status();
+</script>
+</body>
+</html>

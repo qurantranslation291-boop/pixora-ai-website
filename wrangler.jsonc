@@ -1,0 +1,9 @@
+{
+  "name": "pixora-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2025-01-01",
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "USAGE" }],
+  "vars": { "DAILY_LIMIT": "5", "GLOBAL_DAILY_CAP": "500" }
+}
