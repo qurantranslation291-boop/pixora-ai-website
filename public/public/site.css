@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d12;color:#f5f5fa;font-family:Arial,sans-serif;line-height:1.6}
+.wrap{width:min(1100px,92%);margin:auto;padding:35px 0}
+header{background:#15151e;border-bottom:1px solid #292938}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:white;text-decoration:none}
+.mark{display:inline-grid;place-items:center;background:#7c5cff;width:30px;height:30px;border-radius:8px}
+nav ul{display:flex;gap:18px;list-style:none;padding:0;flex-wrap:wrap}
+a{color:#b9a8ff;text-decoration:none}
+nav a{color:#eee}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.15;max-width:750px}
+h2{font-size:30px}
+.lead{font-size:18px;color:#c5c5d2}
+.box{background:#191923;border:1px solid #30303e;border-radius:16px;padding:24px;margin:18px 0}
+label{display:block;margin:12px 0 6px}
+input,textarea,select{background:#101018;color:white;border:1px solid #414152;border-radius:8px;padding:12px;font:inherit;max-width:100%}
+textarea{width:100%;min-height:110px}
+button,.btn{display:inline-block;background:#7957ff;color:white;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
+.btn.alt{background:#343442}
+button:disabled{opacity:.5}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.modes{display:flex;gap:15px;flex-wrap:wrap}
+.modes label{display:flex;align-items:center;gap:6px}
+.mute{color:#aaaaba}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+#ad1{display:none}
+#ad1,.ad{background:#191923;padding:20px;text-align:center;margin:20px 0}
+#err{color:#ff7777}
+#ok{color:#79e5a5}
+#out{margin-top:20px}
+#out img{max-width:100%;border-radius:12px}
+footer{background:#15151e;padding:25px}
+footer a{margin-right:18px}
+details{padding:14px;border-bottom:1px solid #333}
+.spin{width:30px;height:30px;border:3px solid #555;border-top-color:#7957ff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){nav{align-items:flex-start}nav ul{gap:10px}h1{font-size:36px}.box{padding:16px}}
