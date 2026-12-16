@@ -1,9 +1,23 @@
+
 {
   "name": "pixora-ai",
   "main": "src/index.js",
   "compatibility_date": "2025-01-01",
-  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
-  "ai": { "binding": "AI" },
-  "kv_namespaces": [{ "binding": "USAGE" }],
-  "vars": { "DAILY_LIMIT": "5", "GLOBAL_DAILY_CAP": "500" }
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "USAGE",
+      "id": "1a8a3b47898640978f29b1a398b1c6da"
+    }
+  ],
+  "vars": {
+    "DAILY_LIMIT": "5",
+    "GLOBAL_DAILY_CAP": "500"
+  }
 }
